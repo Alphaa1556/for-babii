@@ -179,13 +179,52 @@ function generateLetter() {
   const mood = document.getElementById("mood").value;
   const output = document.getElementById("output");
   let text = "";
-  if (mood === "missing") text = "Babii ❤️ I miss you more than you know.";
-  if (mood === "happy") text = "Babii ❤️ Your smile is my favorite thing.";
-  if (mood === "stressed") text = "Babii ❤️ Breathe… I’ve got you.";
+
+  if (mood === "missing") {
+    text = `Babii ❤️,
+
+I know you’re missing me right now, and trust me — every part of me is missing you even more.
+Some days, the distance feels heavy, but then I remember us… and it feels lighter.
+
+From the day I fell for you in school, to every late-night conversation, to every moment we’ve shared —
+you’ve always been my comfort, my happiness, my home.
+
+No matter how far we are, my heart still finds its way to you.
+Always.`;
+  }
+
+  if (mood === "happy") {
+    text = `Babii ❤️,
+
+Seeing you happy is genuinely my favorite thing in this world.
+Your smile has a way of reaching me even from miles away, and it never fails to make my day better.
+
+From the moment you flirted back on that 7th day, I knew you were someone special —
+someone I never wanted to lose.
+
+Stay happy, stay smiling… because your happiness is a big part of mine.`;
+  }
+
+  if (mood === "stressed") {
+    text = `Babii ❤️,
+
+Hey… breathe for a second.
+I know things can feel overwhelming sometimes, but I want you to remember this —
+
+You are strong.
+You are capable.
+And you are doing better than you think.
+
+I’m incredibly proud of you, always.
+Even when I’m not right next to you, I’m standing with you in every way that matters.
+You’re never alone in this.`;
+  }
+
   output.innerText = text;
   output.classList.remove("hidden");
   document.getElementById("nextBtn").classList.remove("hidden");
 }
+
 
 /* QUIZ QUESTIONS (25) */
 const questions = [
@@ -255,3 +294,4 @@ loadQuestion();
 
 </body>
 </html>
+
