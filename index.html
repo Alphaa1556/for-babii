@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Babii ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ff758c, #ff7eb3);
+      color: white;
+      text-align: center;
+    }
+    .container {
+      max-width: 780px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+    h1, h2 {
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    button {
+      padding: 12px 26px;
+      border: none;
+      border-radius: 25px;
+      background: white;
+      color: #ff4d6d;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    select {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    .card {
+      background: rgba(255,255,255,0.18);
+      padding: 25px;
+      border-radius: 20px;
+      margin-top: 30px;
+    }
+    .hidden {
+      display: none;
+    }
+    .option {
+      margin: 10px auto;
+      padding: 12px;
+      background: rgba(255,255,255,0.28);
+      border-radius: 18px;
+      cursor: pointer;
+      max-width: 420px;
+    }
+    .option:hover {
+      background: rgba(255,255,255,0.45);
+    }
+    .reaction {
+      margin-top: 15px;
+      font-size: 20px;
+    }
+    .progress {
+      margin-top: 10px;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- WELCOME -->
+<div id="welcome">
+  <h1 id="title"></h1>
+  <p>This is our story… but first, let’s have some fun 😈❤️</p>
+  <button onclick="showSection('letter')">Enter 💌</button>
+</div>
+
+<!-- LETTER -->
+<div id="letter" class="hidden">
+  <h2>How are you feeling right now, Babii? ❤️</h2>
+  <select id="mood">
+    <option value="missing">Missing me</option>
+    <option value="happy">Happy</option>
+    <option value="stressed">Stressed</option>
+  </select>
+  <br>
+  <button onclick="generateLetter()">Read My Letter ❤️</button>
+  <div id="output" class="card hidden"></div>
+  <button onclick="showSection('memories')" class="hidden" id="nextBtn">Continue ➝</button>
+</div>
+
+<!-- MEMORIES -->
+<div id="memories" class="hidden">
+  <h2>Our Story, Babii 💕</h2>
+  <div class="card">
+    <p>🏫 10th standard — when I quietly fell for you.</p>
+    <p>💬 7 days of texting & flirting — almost lost hope.</p>
+    <p>✨ You flirted back — my heart knew.</p>
+    <p>💍 22nd April 2023 — I proposed.</p>
+    <p>💋 10th May 2023 — our first kiss.</p>
+    <p>❤️ It was always you.</p>
+  </div>
+  <button onclick="showSection('quiz')">Valentine Quiz 😈</button>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="hidden">
+  <h2>Babii’s Valentine Quiz 💘</h2>
+  <div class="card">
+    <div class="progress" id="progress"></div>
+    <p id="question"></p>
+    <div id="options"></div>
+    <div id="reaction" class="reaction"></div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="result" class="hidden">
+  <h2>Quiz Result 💯❤️</h2>
+  <div class="card">
+    <p style="font-size:22px;">
+      🎉 SCORE: <strong>100% PERFECT GIRLFRIEND</strong> 🎉
+    </p>
+    <p>
+      Cute ✔️<br>
+      Dangerous ✔️<br>
+      Officially certified as<br>
+      <strong>Yash’s Valentine Forever 😌❤️</strong>
+    </p>
+    <button onclick="showSection('promise')">One Last Thing 💕</button>
+  </div>
+</div>
+
+<!-- PROMISE -->
+<div id="promise" class="hidden">
+  <h2>My Promise to You 🤍</h2>
+  <div class="card">
+    <p>
+      Babii ❤️<br><br>
+      No matter the distance,<br>
+      no matter the time,<br><br>
+      I choose you — again and again.<br><br>
+      Happy Valentine’s Day 💌
+    </p>
+    <p><strong>— Always yours, Chikuu ❤️</strong></p>
+  </div>
+</div>
+
+</div>
+
+<script>
+/* TYPING TITLE */
+const titleText = "Hi Babii ❤️";
+let t = 0;
+function typeEffect() {
+  if (t < titleText.length) {
+    document.getElementById("title").innerHTML += titleText.charAt(t);
+    t++;
+    setTimeout(typeEffect, 80);
+  }
+}
+typeEffect();
+
+/* NAVIGATION */
+function showSection(id) {
+  document.querySelectorAll('.container > div').forEach(div => div.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+
+/* LETTER */
+function generateLetter() {
+  const mood = document.getElementById("mood").value;
+  const output = document.getElementById("output");
+  let text = "";
+  if (mood === "missing") text = "Babii ❤️ I miss you more than you know.";
+  if (mood === "happy") text = "Babii ❤️ Your smile is my favorite thing.";
+  if (mood === "stressed") text = "Babii ❤️ Breathe… I’ve got you.";
+  output.innerText = text;
+  output.classList.remove("hidden");
+  document.getElementById("nextBtn").classList.remove("hidden");
+}
+
+/* QUIZ QUESTIONS (25) */
+const questions = [
+  { q: "Who fell first? 😌", o: ["You", "Me", "Both", "Destiny 😏"], r: "Hmm… interesting 😏" },
+  { q: "What do you miss most about me? 😳", o: ["My voice", "My hugs", "My lips 🙈", "Everything"], r: "Okay okay 😳" },
+  { q: "If we were together right now? 😈", o: ["Talking", "Cuddling", "Kissing 😳", "Not telling 😏"], r: "Someone’s blushing 😌" },
+  { q: "Who gets jealous faster? 😅", o: ["You", "Me", "Both", "But it’s cute"], r: "Jealous but adorable ❤️" },
+  { q: "Forever with me? 💍", o: ["Yes", "Obviously", "Always", "No doubt ❤️"], r: "Correct answer 😤❤️" },
+
+  { q: "Who is more obsessed? 👀", o: ["You", "Me", "Both", "Say it 😌"], r: "Obsession but cute ❤️" },
+  { q: "Late night calls or morning texts? ☎️", o: ["Late night", "Morning", "Both", "Whenever it’s you"], r: "Good choice 😌" },
+  { q: "Who said I love you first? 💕", o: ["You", "Me", "Same time", "It just happened"], r: "Memories unlocked ❤️" },
+  { q: "Most dangerous thing about me? 😏", o: ["Smile", "Voice", "Hugs", "Everything"], r: "Danger level high 😈" },
+  { q: "Who is more emotional? 🥺", o: ["You", "Me", "Both", "Depends"], r: "Soft hearts only ❤️" },
+
+  { q: "If I hug you tight? 😌", o: ["Never let go", "Pull closer", "Hide face 😳", "Smile"], r: "This is getting cute 🥰" },
+  { q: "Who flirts better? 😏", o: ["You", "Me", "Both", "We’re dangerous"], r: "Flirt experts 😌" },
+  { q: "What makes your heart race? ❤️‍🔥", o: ["My texts", "My voice", "My touch 😳", "Everything"], r: "Heartbeat detected 💓" },
+  { q: "Who is more clingy? 🤭", o: ["You", "Me", "Both", "Clingy but cute"], r: "Clingy supremacy ❤️" },
+  { q: "Back to school days? 🏫", o: ["Sit together", "Secret notes", "Hold hands", "All of it"], r: "Back where it started ❤️" },
+
+  { q: "Best memory? 💋", o: ["Proposal", "First kiss", "Flirting days", "Every moment"], r: "That hit hard 🥺" },
+  { q: "If I tease you? 😏", o: ["Blush", "Tease back", "Hide face", "Say stop 😳"], r: "Teasing unlocked 😈" },
+  { q: "Who is more dramatic? 🎭", o: ["You", "Me", "Both", "Equal"], r: "Drama but romantic ❤️" },
+  { q: "If distance vanished? ✈️", o: ["Run to you", "Hug", "Kiss 😳", "All of it"], r: "Distance lost 💪" },
+  { q: "Proud to call me yours? 😌", o: ["Yes", "Very", "Always", "Obviously ❤️"], r: "That’s my girl 😤" },
+
+  { q: "Who do you belong to? 😏", o: ["You", "Us", "Both", "Forever you ❤️"], r: "Game almost over 😌" },
+  { q: "Will you choose me tomorrow? 🌅", o: ["Yes", "Everyday", "Forever", "Always"], r: "My heart is full 🥺" },
+  { q: "Are we endgame? 🔐", o: ["Yes", "Absolutely", "No doubt", "100%"], r: "Endgame confirmed ❤️" },
+  { q: "Who’s your Valentine? 💌", o: ["You", "My boyfriend", "My safe place", "Yash ❤️"], r: "Correct 😌" },
+  { q: "Last question… Do you love me? 😳", o: ["Yes", "More than you know", "Infinity", "Always Babii ❤️"], r: "Game over. I win ❤️" }
+];
+
+let current = 0;
+
+function loadQuestion() {
+  document.getElementById("question").innerText = questions[current].q;
+  document.getElementById("reaction").innerText = "";
+  document.getElementById("progress").innerText =
+    `Question ${current + 1} of ${questions.length}`;
+  const optDiv = document.getElementById("options");
+  optDiv.innerHTML = "";
+  questions[current].o.forEach(opt => {
+    const d = document.createElement("div");
+    d.className = "option";
+    d.innerText = opt;
+    d.onclick = () => {
+      document.getElementById("reaction").innerText = questions[current].r;
+      setTimeout(nextQuestion, 800);
+    };
+    optDiv.appendChild(d);
+  });
+}
+
+function nextQuestion() {
+  current++;
+  if (current < questions.length) {
+    loadQuestion();
+  } else {
+    showSection("result");
+  }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
